@@ -1,0 +1,34 @@
+# This is an example input for a Slater state of 16 oxygen
+
+# Input / output parameters
+input:  'state.h5'          # A state stored in the HDF5 Saclay format
+output: 'output/'           # A directory for the scored outputs
+save_configurations: false  # Flag to store all positions and spins
+save_densities:      false  # Flag to dump rhon,rhop and rho on the mesh
+force_start_from_scratch: true # Start from scratch even if there is an existing output (default = false)
+
+# Parameters on the considered state and observables
+state: {type: 'slater'}
+#state: {type: 'pbcs',               # A BCS state projected on good particle number
+#        basis_cutoff: 1.e-4,        # Canonical states to consider 
+#        n_gauge_angles: 20,         # Number of discrete gauge angles in projectors
+#        interpolation: 'constant'}  # Spatial interpolation scheme for the canonical wavefunctions: 
+#                                    # `constant`: constant wavefunction within mesh cells
+#                                    # `linear`: linear interpolation within mesh cells 
+#                                    # `exact` : Lagrange mesh basis
+
+Z: 8                        # Number of protons
+N: 8                        # Number of neutrons
+z_split: 0.                 # z-coordinate of the plane separating the left space from right space (for the observables ZR, NR...)
+
+# Sampler parameters
+seed: 13                    # A seed for the master random number generator
+n_sampling_loops: 5         # Number of parallel sampling loops to run
+
+n_batch:         12         # Number of batches per sampling loop
+burn_in_batches: 2.         # Number of burn-in batches (brun-in events are not scored in estimators)
+batch_size:      1.e4       # Number of scored samples per batch
+jump:            100.       # Number of Markov chain iterations between two scored samples
+
+spin_flip_rate: 0.1         # Probability to propose a spin flip
+step_width: 1.              # Width of the Gaussian perturbation in space [fm]
