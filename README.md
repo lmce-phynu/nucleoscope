@@ -1,4 +1,4 @@
-# NucleoScope
+# NucleoScope-v0.1.0
 
 This C++ code implements a Monte Carlo sampler of nucleons configurations given a many-body nuclear state.
 Currently supported states are tensor products of neutrons and protons
