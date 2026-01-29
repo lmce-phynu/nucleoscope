@@ -1,4 +1,4 @@
-# NucleoScope-v0.1.0
+# NucleoScope
 
 This C++ code implements a Monte Carlo sampler of nucleons configurations given a many-body nuclear state.
 Currently supported states are tensor products of neutrons and protons
@@ -10,7 +10,7 @@ Enjoy sampling nucleons !
 ## Documentation
 
 The article 
-[A. Bernard *et al.*, Fluctuation of fission observables investigated with a Monte Carlo method, (2026)]()
+[A. Bernard *et al.*, Fluctuation of fission observables investigated with a Monte Carlo method, (2026)](https://arxiv.org/abs/2601.18488)
 explains the physics problem tackled by this code along with the numerical methods
 and convergence.
 
