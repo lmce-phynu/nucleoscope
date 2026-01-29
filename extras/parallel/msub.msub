@@ -1,0 +1,12 @@
+#!/bin/bash
+#MSUB -r nucleoscope
+#MSUB -n 256
+#MSUB -T 86400
+#MSUB -q milan-bxi
+#MSUB -o out.o
+#MSUB -e err.e
+#MSUB -q rome
+#MSUB -F
+
+ccc_mprun -B $JOBDIR/tasklist.txt
+

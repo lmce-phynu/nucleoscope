@@ -1,93 +1,110 @@
-# nucleoscope
+# NucleoScope
 
+This C++ code implements a Monte Carlo sampler of nucleons configurations given a many-body nuclear state.
+Currently supported states are tensor products of neutrons and protons
+* Slater determinants,
+* Barden-Cooper-Schrieffer states (fully paired) projected on a good number of particles.
 
+Enjoy sampling nucleons !
 
-## Getting started
+## Documentation
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+The article 
+[A. Bernard *et al.*, Fluctuation of fission observables investigated with a Monte Carlo method, (2026)]()
+explains the physics problem tackled by this code along with the numerical methods
+and convergence.
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+You will find additional pieces of documentation regarding the usage of the code itself 
+in the `docs` directory. Some input examples may also be found in `examples`.
 
-## Add your files
+## Requirements
 
-* [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+* g++ with a working OpenMP framework
+* CMake: a software build system  (<https://cmake.org/>)
+* Armadillo (version>12.6): a linear algebra library (<https://arma.sourceforge.net>)
+* HDF5: a data storage format and its implementation (<https://www.hdfgroup.org/solutions/hdf5>)
 
-```
-cd existing_repo
-git remote add origin https://gitlab.com/lmce-phynu/nucleoscope.git
-git branch -M main
-git push -uf origin main
-```
+## Install
 
-## Integrate with your tools
+This project uses a cmake build. The installation takes two steps.
 
-* [Set up project integrations](https://gitlab.com/lmce-phynu/nucleoscope/-/settings/integrations)
+1/ Configuration step
 
-## Collaborate with your team
+    mkdir build
+    cd build
+    cmake ..
 
-* [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+This copies the required source files in the build directory,
+looks for dependencies location on your computer and creates
+a default 'CMakeCache.txt' file in the 'build' directory. This file 
+contains all the compilation options a user may want to tweak.
 
-## Test and Deploy
+You will need to edit this file and indicate the two paths to 
+the Armadillo library and include directory. This should look like:
 
-Use the built-in continuous integration in GitLab.
+    ARMADILLO_INCDIR:PATH=/my/path/to/armadillo/include
+    ARMADILLO_LIBDIR:PATH=/my/path/to/armadillo/library
 
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+The include directory should contains a `armadillo` file. The library directory
+should contain a `libarmadillo.so` file.
 
-***
+You may edit other compilation options such as the compiler, compilation
+flags and so on. The default options correspond to a release (fast execution) build.
 
-# Editing this README
+For Mac users you may also want to change the compiler
+by editing the `CMAKE_CXX_COMPILER` flag.
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+2/ Compilation step
 
-## Suggestions for a good README
+After tuning the `CMakeCache.txt` file save it and run:
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+    cmake ..
+    make
 
-## Name
-Choose a self-explaining name for your project.
+This will produce the main binary file `./src/nscope`.
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+## Tests
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+This project contains a suite of tests (unitary and integration)
+based on Catch2 (<https://github.com/catchorg/Catch2>).
+To build the tests from the 'build' directory
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+    make tests
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+To run the unit test suite from the 'build' directory
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+    ./tests/src/tests
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+## Authors
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+D. Regnier, A. Bernard, J. Newsome
+
+For any question about this code, do not hesitate to send an email to <david.regnier@cea.fr>
 
 ## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+### Project layout
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+This project follows the **pitchfork** project layout convention 
+(<https://github.com/vector-of-bool/pitchfork/tree/develop>).
+We choose
+- a merged header placement,
+- separate test placements.
+Please stick to this convention in your contributions.
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+### Testing
 
-## License
-For open source projects, say how it is licensed.
+New contributions shall only be merged if they come with 
+a consistent set of unitary tests. Have a look at the 
+`tests/src` directory to see how testing is implemented in 
+this project.
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+### Todo
+
+Here are some ideas if you are willing to improve this project.
+
+* Improve the format of the outputs (go to HDF5)
+* Implement a unit test for the derivatives of a function
+* Implement more efficient Markov chains (e.g. the DE-Metropolis algorithm)
+* Change single-particle states storage order in SlaterProduct
+
