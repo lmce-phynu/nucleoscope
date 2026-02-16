@@ -1,8 +1,8 @@
 # This is an example input for a Slater state of 16 oxygen
 
 # Input / output parameters
-input:  'state.h5'          # A state stored in the HDF5 Saclay format
-output: 'output/'           # A directory for the scored outputs
+input:  'slater_o16.h5'          # A state stored in the HDF5 Saclay format
+output: 'slater_o16_outputs/'    # A directory for the scored outputs
 save_configurations: false  # Flag to store all positions and spins
 save_densities:      false  # Flag to dump rhon,rhop and rho on the mesh
 force_start_from_scratch: true # Start from scratch even if there is an existing output (default = false)
@@ -23,11 +23,11 @@ z_split: 0.                 # z-coordinate of the plane separating the left spac
 
 # Sampler parameters
 seed: 13                    # A seed for the master random number generator
-n_sampling_loops: 5         # Number of parallel sampling loops to run
+n_sampling_loops: 4         # Number of parallel sampling loops to run
 
 n_batch:         12         # Number of batches per sampling loop
 burn_in_batches: 2.         # Number of burn-in batches (brun-in events are not scored in estimators)
-batch_size:      1.e4       # Number of scored samples per batch
+batch_size:      1.e2       # Number of scored samples per batch
 jump:            100.       # Number of Markov chain iterations between two scored samples
 
 spin_flip_rate: 0.1         # Probability to propose a spin flip
